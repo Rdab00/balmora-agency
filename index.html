@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Balmora Agency ontwerpt en bouwt creatieve websites voor ondernemers.">
+<title>Balmora Agency — Webdesign voor ondernemers</title>
+<style>
+:root { color-scheme: light; --ink: #1b1a17; --paper: #f8f6ef; --accent: #e4fa66; --muted: #56544b; --line: #cfcbc0; }
+*, ::before, ::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0px; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+:focus-visible { outline: rgb(115, 86, 201) solid 3px; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0px; }
+.shell { width: min(1200px, 90%); margin-inline: auto; }
+.top, .footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.top { border-bottom: 1px solid var(--line); }
+.brand { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -0.08em; }
+.brand-mark { position: relative; display: inline-block; width: 1em; aspect-ratio: 1 / 1; vertical-align: top; }
+.brand > .brand-mark { width: 0.56em; margin-left: 0.2em; }
+.brand-mark::before, .brand-mark::after, .brand-mark i { content: ""; position: absolute; inset: 42% 0px; border-radius: 100px; background: currentcolor; }
+.brand-mark::after { transform: rotate(45deg); }
+.brand-mark i:first-child { transform: rotate(90deg); }
+.brand-mark i:last-child { transform: rotate(135deg); }
+nav { display: flex; align-items: center; gap: clamp(0.6rem, 3vw, 2rem); font-size: 0.9rem; }
+.nav-contact { border: 1px solid var(--ink); border-radius: 100px; padding: 0.5rem 0.85rem; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3rem, 8vw, 7rem); }
+.eyebrow { font: 700 0.75rem / 1.5 ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.eyebrow span { display: inline-block; height: 0.6rem; width: 0.6rem; margin-right: 0.4rem; background: rgb(97, 115, 21); border-radius: 50%; }
+h1, h2 { font-weight: 850; line-height: 0.96; letter-spacing: -0.08em; }
+h1 { margin-block: 1.4rem; font-size: clamp(3.2rem, 8vw, 7.6rem); }
+h1 em { display: block; font-family: Georgia, serif; font-weight: 400; letter-spacing: -0.09em; }
+.intro { max-width: 35ch; color: var(--muted); font-size: 1.15rem; margin-bottom: 1.8rem; }
+.button { display: inline-flex; gap: 1.25rem; align-items: center; justify-content: space-between; padding: 0.85rem 1.2rem; border: 1px solid var(--ink); border-radius: 100px; background: var(--ink); color: white; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 700; cursor: pointer; }
+.button:hover { background: var(--accent); color: var(--ink); text-decoration: none; }
+.art { position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden; aspect-ratio: 1 / 1; background: var(--accent); border: 1px solid var(--ink); border-radius: 0.7rem; }
+.art::before { content: ""; position: absolute; inset: 12%; z-index: -1; border-radius: 50%; border: 1px solid rgba(38, 40, 32, 0.4); box-shadow: 0 0 0 24px var(--accent), 0 0 0 25px #26282033; }
+.art-flower { width: 57%; transform: rotate(-12deg); }
+.art-top, .art-bottom { position: absolute; left: 1rem; right: 1rem; font: 700 0.68rem ui-monospace, monospace; letter-spacing: 0.1em; }
+.art-top { top: 1rem; }
+.art-bottom { bottom: 1rem; display: flex; justify-content: space-between; }
+.services { background: rgb(239, 237, 228); border-block: 1px solid var(--line); }
+.section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+h2 { font-size: clamp(2.6rem, 6vw, 5rem); margin-block: 0.85rem 2rem; }
+h3 { font-size: 1.3rem; letter-spacing: -0.035em; margin-bottom: 0.35rem; }
+.service-grid, .contact-grid { display: grid; gap: 1rem; }
+.service-grid { grid-template-columns: repeat(3, 1fr); }
+.service-grid article { padding: clamp(1.2rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--line); border-radius: 0.7rem; }
+.contact-grid { grid-template-columns: 1fr 1fr; }
+.service-grid article p { color: var(--muted); }
+.contact { background: var(--accent); }
+.contact-grid { gap: clamp(2rem, 8vw, 7rem); }
+form { display: grid; gap: 0.45rem; }
+label { font-weight: 700; }
+input, textarea { min-width: 0px; padding: 0.75rem; margin-bottom: 0.45rem; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); border-radius: 0.35rem; }
+textarea { resize: vertical; }
+form .button { justify-self: start; }
+#form-status { font-size: 0.85rem; }
+.footer { font-size: 0.85rem; }
+@media (max-width: 700px) {
+  .hero, .contact-grid { grid-template-columns: 1fr; }
+  .art { max-width: 31rem; width: 100%; }
+  .service-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  .top, .footer { flex-wrap: wrap; }
+  .top nav { flex-basis: 100%; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 1rem; }
+.project-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 0.7rem; }
+.project-cover { display: grid; align-content: center; min-height: 12rem; padding: 1.5rem; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 850; line-height: 0.9; letter-spacing: -0.08em; }
+.project-cover-visual { position: relative; background: rgb(220, 214, 243); color: rgb(36, 32, 70); }
+.project-cover-visual .brand-mark { position: absolute; right: 1.5rem; bottom: 1.25rem; width: 0.45em; }
+.project-cover-buurtcampus { background: rgb(36, 33, 30); color: var(--accent); overflow-wrap: anywhere; }
+.project-details { display: flex; flex: 1 1 0%; flex-direction: column; align-items: flex-start; padding: 1.25rem; }
+.project-details p { flex: 1 1 0%; color: var(--muted); margin-bottom: 1rem; }
+.project-details a { font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+@media (max-width: 600px) {
+  .work-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="shell top">
+    <a class="brand" href="#" aria-label="Balmora Agency, home">balmora<span class="brand-mark" aria-hidden="true"><i></i><i></i></span></a>
+    <nav aria-label="Hoofdnavigatie">
+      <a href="#diensten">Diensten</a>
+      <a href="#werk">Ons werk</a>
+      <a class="nav-contact" href="#contact">Contact</a>
+    </nav>
+  </header>
+<main>
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Onafhankelijke webstudio</p>
+        <h1 id="hero-title">Websites met <em>karakter.</em></h1>
+        <p class="intro">Balmora ontwerpt en bouwt websites die bij je merk passen en bezoekers helpen om klant te worden.</p>
+        <a class="button" href="#contact">Bespreek je website</a>
+      </div>
+      <div class="art" aria-hidden="true">
+        <span class="art-top">BALMORA WEB STUDIO</span>
+        <span class="brand-mark art-flower" aria-hidden="true"><i></i><i></i></span>
+        <span class="art-bottom">DESIGN &amp; BUILD</span>
+      </div>
+    </section>
+    <section class="services" id="diensten">
+      <div class="shell section">
+        <p class="eyebrow">Diensten</p>
+        <h2>Van idee tot website.</h2>
+        <div class="service-grid">
+          <article><h3>Webdesign</h3><p>Een eigen uitstraling, duidelijke pagina’s en een logische route naar contact.</p></article>
+          <article><h3>Website bouwen</h3><p>Een snelle website die prettig werkt op je telefoon, tablet en laptop.</p></article>
+          <article><h3>Website vernieuwen</h3><p>Een frisse start voor een site die je bedrijf is ontgroeid.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="shell section" id="werk" aria-labelledby="werk-title">
+      <h2 id="werk-title">Ons werk.</h2>
+      <div class="work-grid">
+        <article class="project-card">
+          <div class="project-cover project-cover-visual" aria-hidden="true">Visual<br>Thinking<span class="brand-mark" aria-hidden="true"><i></i><i></i></span></div>
+          <div class="project-details">
+            <h3>Visual Thinking</h3>
+            <p>Een platform met lesmateriaal om visueel denken toe te passen in het hoger onderwijs.</p>
+            <a href="https://visual-thinking-three.vercel.app/" aria-label="Bekijk de website van Visual Thinking">Bekijk de website</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-cover project-cover-buurtcampus" aria-hidden="true">Buurtcampus</div>
+          <div class="project-details">
+            <h3>Buurtcampus Oost</h3>
+            <p>Een prototype dat we als team maakten voor de Stekjesbieb, waar buurtbewoners plantenstekjes kunnen ruilen.</p>
+            <a href="https://buurtcampus-oost-components.vercel.app/" aria-label="Bekijk de website van Buurtcampus Oost">Bekijk de website</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="shell section contact-grid">
+        <div><p class="eyebrow">Contact</p><h2>Vertel over je project.</h2><p>Vertel kort wat je doet en wat je wilt bereiken met je website.</p></div>
+        <form id="project-form">
+          <label for="name">Naam</label>
+          <input id="name" name="name" autocomplete="name" required="">
+          <label for="email">E-mailadres</label>
+          <input id="email" name="email" type="email" autocomplete="email" required="">
+          <label for="project">Wat wil je laten maken?</label>
+          <textarea id="project" name="project" rows="4" required=""></textarea>
+          <button class="button" type="submit">Open in je mailprogramma</button>
+          <p id="form-status" role="status">Je controleert en verstuurt het bericht zelf vanuit je mailprogramma.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+<footer class="shell footer"><a class="brand" href="#">balmora<span class="brand-mark" aria-hidden="true"><i></i><i></i></span></a><p>Onafhankelijke webstudio</p><a href="#">Terug naar boven</a></footer>
+<script>
+const contactEmail = ""; // Vul hier het zakelijke e-mailadres van Balmora in.
+const form = document.querySelector("#project-form");
+const status = document.querySelector("#form-status");
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!contactEmail) {
+    status.textContent = "Het contactadres van Balmora is nog niet ingesteld.";
+    return;
+  }
+  const data = new FormData(form);
+  const subject = "Websiteaanvraag via Balmora Agency";
+  const body = ["Hoi Balmora,", "", data.get("project").trim(), "", "Naam: " + data.get("name").trim(), "E-mailadres: " + data.get("email").trim()].join("\r\n");
+  status.textContent = "Verstuur je aanvraag vanuit je mailprogramma.";
+  window.location.href = "mailto:" + contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
