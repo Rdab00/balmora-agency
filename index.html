@@ -19,7 +19,6 @@ h1, h2, h3, p { margin: 0px; }
 .top { border-bottom: 1px solid var(--line); }
 .brand { font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: -0.08em; }
 .brand-mark { position: relative; display: inline-block; width: 1em; aspect-ratio: 1 / 1; vertical-align: top; }
-.brand > .brand-mark { width: 0.56em; margin-left: 0.2em; }
 .brand-mark::before, .brand-mark::after, .brand-mark i { content: ""; position: absolute; inset: 42% 0px; border-radius: 100px; background: currentcolor; }
 .brand-mark::after { transform: rotate(45deg); }
 .brand-mark i:first-child { transform: rotate(90deg); }
@@ -37,7 +36,6 @@ h1 em { display: block; font-family: Georgia, serif; font-weight: 400; letter-sp
 .button:hover { background: var(--accent); color: var(--ink); text-decoration: none; }
 .art { position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden; aspect-ratio: 1 / 1; background: var(--accent); border: 1px solid var(--ink); border-radius: 0.7rem; }
 .art::before { content: ""; position: absolute; inset: 12%; z-index: -1; border-radius: 50%; border: 1px solid rgba(38, 40, 32, 0.4); box-shadow: 0 0 0 24px var(--accent), 0 0 0 25px #26282033; }
-.art-flower { width: 57%; transform: rotate(-12deg); }
 .art-top, .art-bottom { position: absolute; left: 1rem; right: 1rem; font: 700 0.68rem ui-monospace, monospace; letter-spacing: 0.1em; }
 .art-top { top: 1rem; }
 .art-bottom { bottom: 1rem; display: flex; justify-content: space-between; }
@@ -83,11 +81,45 @@ form .button { justify-self: start; }
 @media (max-width: 600px) {
   .work-grid { grid-template-columns: 1fr; }
 }
+/* Balmora BL-monogram */
+.brand { display: inline-flex; align-items: center; gap: .48rem; }
+.bl-mark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1.12em;
+  aspect-ratio: 1;
+  border-radius: .2em;
+  background: var(--ink);
+  color: var(--accent);
+  font: 900 1.95rem/1 Arial, Helvetica, sans-serif;
+  --cutout: var(--ink);
+}
+.bl-b, .bl-l { position: absolute; line-height: .8; }
+.bl-b { top: .12em; left: .11em; font-size: .99em; }
+.bl-l {
+  top: .45em;
+  left: .59em;
+  font-size: .72em;
+  -webkit-text-stroke: .11em var(--cutout);
+  paint-order: stroke fill;
+}
+.bl-hero {
+  width: 1.12em;
+  background: transparent;
+  color: var(--ink);
+  font-size: clamp(6.7rem, 19vw, 18rem);
+  --cutout: var(--accent);
+  transform: rotate(-9deg);
+}
+@media (max-width: 700px) {
+  .bl-hero { font-size: clamp(6.7rem, 53vw, 17rem); }
+}
 </style>
 </head>
 <body>
 <header class="shell top">
-    <a class="brand" href="#" aria-label="Balmora Agency, home">balmora<span class="brand-mark" aria-hidden="true"><i></i><i></i></span></a>
+    <a class="brand" href="#" aria-label="Balmora Agency, home"><span class="bl-mark" aria-hidden="true"><span class="bl-b">B</span><span class="bl-l">L</span></span><span>balmora</span></a>
     <nav aria-label="Hoofdnavigatie">
       <a href="#diensten">Diensten</a>
       <a href="#werk">Ons werk</a>
@@ -104,7 +136,7 @@ form .button { justify-self: start; }
       </div>
       <div class="art" aria-hidden="true">
         <span class="art-top">BALMORA WEB STUDIO</span>
-        <span class="brand-mark art-flower" aria-hidden="true"><i></i><i></i></span>
+        <span class="bl-mark bl-hero" aria-hidden="true"><span class="bl-b">B</span><span class="bl-l">L</span></span>
         <span class="art-bottom">DESIGN &amp; BUILD</span>
       </div>
     </section>
@@ -156,7 +188,7 @@ form .button { justify-self: start; }
       </div>
     </section>
   </main>
-<footer class="shell footer"><a class="brand" href="#">balmora<span class="brand-mark" aria-hidden="true"><i></i><i></i></span></a><p>Onafhankelijke webstudio</p><a href="#">Terug naar boven</a></footer>
+<footer class="shell footer"><a class="brand" href="#"><span class="bl-mark" aria-hidden="true"><span class="bl-b">B</span><span class="bl-l">L</span></span><span>balmora</span></a><p>Onafhankelijke webstudio</p><a href="#">Terug naar boven</a></footer>
 <script>
 const contactEmail = ""; // Vul hier het zakelijke e-mailadres van Balmora in.
 const form = document.querySelector("#project-form");
